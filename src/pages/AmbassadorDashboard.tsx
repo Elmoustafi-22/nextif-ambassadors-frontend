@@ -7,7 +7,7 @@ import {
   BarChart3,
   TrendingUp,
   ChevronRight,
-} from "lucide-react";
+} from "../components/NextIFIcons";
 import { useAuthStore } from "../store/useAuthStore";
 import axiosInstance from "../api/axiosInstance";
 import { cn } from "../utils/cn";
@@ -61,7 +61,9 @@ const AmbassadorDashboard = () => {
           axiosInstance.get("/ambassador/dashboard/stats"),
           axiosInstance.get("/notifications"),
         ]);
-        setTasks(tasksRes.data);
+        setTasks(tasksRes.data.filter((task: any) =>
+          ["PENDING", "NOT_STARTED", "REDO"].includes(task.status) && new Date(task.dueDate).getTime() > Date.now()
+        ).sort((a: any, b: any) => new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime()));
         setStats(statsRes.data);
         setNotifications(notesRes.data.slice(0, 5)); // Only show top 5
       } catch (error) {
@@ -78,7 +80,7 @@ const AmbassadorDashboard = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div>
           <h1 className="text-3xl font-bold font-heading text-neutral-900 tracking-tight">
-            Hello, {user?.firstName || "Ambassador"} 👋
+            Hello, {user?.firstName || "Ambassador"}
           </h1>
           <p className="text-neutral-500 mt-1 font-heading">
             Here's your progress for this week.
@@ -122,14 +124,9 @@ const AmbassadorDashboard = () => {
           <div className="flex justify-between items-center mt-1">
             <p className="text-[10px] text-neutral-400 font-bold font-heading uppercase">
               {stats.mandatoryPending === 0
-                ? "Mandatory Completed! 🎉"
+                ? "Required tasks complete"
                 : `${stats.mandatoryPending} Tasks Remaining`}
             </p>
-            {stats.weeklyProgress >= 100 && (
-              <p className="text-[10px] text-purple-600 font-black font-heading uppercase tracking-tighter">
-                🔥 Bonus Zone
-              </p>
-            )}
           </div>
         </div>
       </div>
@@ -170,10 +167,10 @@ const AmbassadorDashboard = () => {
               Your Assigned Tasks
             </h2>
             <Link
-              to="/dashboard"
+              to="/tasks"
               className="text-blue-600 text-sm font-bold font-heading hover:bg-white px-4 py-2 rounded-xl transition-all border border-neutral-100 hover:shadow-sm"
             >
-              Refresh
+              View all tasks
             </Link>
           </div>
           <div className="p-4 sm:p-8 flex-1">
@@ -191,7 +188,7 @@ const AmbassadorDashboard = () => {
                     <BarChart3 className="text-neutral-300" />
                   </div>
                   <p className="text-neutral-500 font-medium">
-                    No tasks assigned yet.
+                    No upcoming tasks need your attention.
                   </p>
                 </div>
               ) : (
@@ -226,11 +223,6 @@ const AmbassadorDashboard = () => {
                           <p className="font-bold font-heading text-neutral-900 group-hover:text-blue-600 transition-colors text-lg">
                             {task.title}
                           </p>
-                          {task.isBonus && (
-                            <span className="px-2 py-0.5 bg-purple-100 text-purple-700 text-[8px] font-black font-heading uppercase rounded-md tracking-tighter">
-                              Bonus
-                            </span>
-                          )}
                         </div>
                         <div className="flex items-center gap-3 mt-1 font-heading">
                           <p className="text-xs text-neutral-400 font-bold uppercase tracking-wider">

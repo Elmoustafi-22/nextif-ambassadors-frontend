@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import LoginShell from "../components/LoginShell";
 import { useNavigate } from "react-router-dom";
-import { Mail, Lock, ArrowRight } from "lucide-react";
+import { Mail, Lock, ArrowRight } from "../components/NextIFIcons";
 import Input from "../components/Input";
 import Button from "../components/Button";
 import axiosInstance from "../api/axiosInstance";
@@ -59,156 +59,57 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex">
-      {/* Left Side - Background Image with Text Overlay */}
-      <div className="hidden lg:flex lg:w-1/2 relative bg-linear-to-br from-blue-900 to-blue-700">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: "url(/FE-BG.jpeg)",
-            opacity: 0.3,
-          }}
+    <LoginShell portal="Ambassador" description="View your assigned tasks, updates and progress in one place.">
+      <header className="mb-7">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          {isFirstLogin ? "Set up your account" : "Sign in"}
+        </h1>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          {isFirstLogin ? "Enter your registered email and last name to get started." : "Access the NextIF Ambassador Portal."}
+        </p>
+      </header>
+
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <Input
+          label="Email address"
+          type="email"
+          autoComplete="email"
+          placeholder="name@nextif.com"
+          required
+          value={formData.email}
+          onChange={e => setFormData({ ...formData, email: e.target.value })}
+          icon={<Mail className="h-4 w-4 text-slate-500" />}
         />
-        <div className="relative z-10 flex flex-col justify-center px-16 text-white">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-5xl font-bold mb-6 leading-tight">
-              Empowering Ambassadors.
-              <br />
-              Growing Nextif Together.
-            </h1>
-            <p className="text-xl text-blue-100 leading-relaxed max-w-lg">
-              Access resources, track impact, and lead meaningful initiatives in
-              your community.
-            </p>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Right Side - Login Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 bg-white">
-        <div className="w-full max-w-md">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="mb-8">
-              <img
-                src="/images/nextIf-ico.jpg"
-                alt="Logo"
-                className="w-14 h-14 mb-6 shadow-lg object-center shadow-blue-600/20 rounded-2xl"
-              />
-
-              <h1 className="text-3xl font-bold text-neutral-900 mb-2">
-                Ambassador Login
-              </h1>
-              <p className="text-neutral-500">NextIF Ambassador Portal</p>
+        {isFirstLogin ? (
+          <Input label="Last name" autoComplete="family-name" placeholder="Enter your last name"
+            required value={formData.lastName}
+            onChange={e => setFormData({ ...formData, lastName: e.target.value })} />
+        ) : (
+          <div>
+            <Input label="Password" type="password" autoComplete="current-password" required
+              placeholder="Enter your password" value={formData.password}
+              onChange={e => setFormData({ ...formData, password: e.target.value })}
+              icon={<Lock className="h-4 w-4 text-slate-500" />} />
+            <div className="mt-2 text-right">
+              <button type="button" onClick={() => navigate("/forgot-password")}
+                className="text-sm font-semibold text-blue-700 hover:underline">Forgot password?</button>
             </div>
-
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <Input
-                label="Email Address"
-                type="email"
-                placeholder="name@nextif.com"
-                required
-                value={formData.email}
-                onChange={(e) =>
-                  setFormData({ ...formData, email: e.target.value })
-                }
-                icon={<Mail className="w-4 h-4 text-neutral-400" />}
-              />
-
-              <AnimatePresence mode="wait">
-                {isFirstLogin ? (
-                  <motion.div
-                    key="first-login"
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                  >
-                    <Input
-                      label="Last Name"
-                      type="text"
-                      placeholder="Enter your last name"
-                      required
-                      value={formData.lastName}
-                      onChange={(e) =>
-                        setFormData({ ...formData, lastName: e.target.value })
-                      }
-                    />
-                    <p className="text-[11px] text-blue-600 bg-blue-50 p-3 rounded-lg mt-3 border border-blue-100">
-                      Entering for the first time? Use your email and last name
-                      to secure your account.
-                    </p>
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="returning"
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                  >
-                    <Input
-                      label="Password"
-                      type="password"
-                      placeholder="••••••••"
-                      required
-                      value={formData.password}
-                      onChange={(e) =>
-                        setFormData({ ...formData, password: e.target.value })
-                      }
-                      icon={<Lock className="w-4 h-4 text-neutral-400" />}
-                    />
-                    <div className="flex justify-end mt-1.5">
-                      <button
-                        type="button"
-                        onClick={() => navigate("/forgot-password")}
-                        className="text-xs text-blue-600 hover:text-blue-500 transition-colors font-medium mr-1"
-                      >
-                        Forgot password?
-                      </button>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {error && (
-                <div className="bg-red-50 border border-red-100 text-red-600 text-sm p-3 rounded-xl">
-                  {error}
-                </div>
-              )}
-
-              <Button
-                type="submit"
-                className="w-full mt-2"
-                isLoading={isLoading}
-                rightIcon={<ArrowRight size={18} />}
-              >
-                {isFirstLogin ? "Get Started" : "Sign In"}
-              </Button>
-
-              <button
-                type="button"
-                onClick={() => setIsFirstLogin(!isFirstLogin)}
-                className="w-full text-center text-sm text-neutral-500 hover:text-blue-600 transition-colors py-2"
-              >
-                {isFirstLogin
-                  ? "Already have a password? Sign in"
-                  : "First time logging in?"}
-              </button>
-            </form>
-
-            <p className="text-center text-neutral-400 text-xs mt-8">
-              &copy; 2025 NextIF Ambassador Portal. All rights reserved.
-            </p>
-          </motion.div>
-        </div>
+          </div>
+        )}
+        {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+        <Button type="submit" className="w-full" isLoading={isLoading} rightIcon={<ArrowRight size={18} />}>
+          {isFirstLogin ? "Get started" : "Sign in"}
+        </Button>
+      </form>
+      <div className="mt-6 border-t border-slate-200 pt-5 text-center">
+        <button type="button" disabled={isLoading} onClick={() => {
+          setIsFirstLogin(!isFirstLogin);
+          setError("");
+        }} className="text-sm font-semibold text-blue-700 hover:underline">
+          {isFirstLogin ? "Back to sign in" : "First time logging in?"}
+        </button>
       </div>
-    </div>
+    </LoginShell>
   );
 };
 

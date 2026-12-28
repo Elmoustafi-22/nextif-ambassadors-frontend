@@ -1,6 +1,6 @@
 import { type ButtonHTMLAttributes } from "react";
 import { cn } from "../utils/cn";
-import { Loader2 } from "lucide-react";
+import { Loader2 } from "./NextIFIcons";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";

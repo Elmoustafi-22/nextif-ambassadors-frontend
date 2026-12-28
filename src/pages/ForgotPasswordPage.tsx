@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Mail, Lock, Key, ArrowRight, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { Mail, Lock, Key, ArrowRight, ArrowLeft, CheckCircle2 } from "../components/NextIFIcons";
 import Input from "../components/Input";
 import Button from "../components/Button";
 import axiosInstance from "../api/axiosInstance";
@@ -123,7 +123,7 @@ const ForgotPasswordPage = () => {
           >
             <div className="mb-8">
               <img
-                src="/images/nextIf-ico.jpg"
+                src="/nextif-mark.svg"
                 alt="Logo"
                 className="w-14 h-14 mb-6 shadow-lg object-center shadow-blue-600/20 rounded-2xl cursor-pointer"
                 onClick={() => navigate("/login")}
@@ -255,7 +255,7 @@ const ForgotPasswordPage = () => {
             </button>
 
             <p className="text-center text-neutral-400 text-xs mt-8">
-              &copy; 2025 NextIF Ambassador Portal. All rights reserved.
+              &copy; {new Date().getFullYear()} NextIF Ambassador Portal. All rights reserved.
             </p>
           </motion.div>
         </div>

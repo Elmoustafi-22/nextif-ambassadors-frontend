@@ -1,6 +1,6 @@
 import { useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bell, Info, Megaphone } from "lucide-react";
+import { Bell, Info, Megaphone } from "./NextIFIcons";
 import { useNavigate } from "react-router-dom";
 import { useNotificationStore } from "../store/useNotificationStore";
 import { cn } from "../utils/cn";

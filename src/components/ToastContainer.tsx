@@ -5,7 +5,7 @@ import {
   Info,
   AlertTriangle,
   X,
-} from "lucide-react";
+} from "./NextIFIcons";
 import { useToastStore } from "../store/useToastStore";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";

@@ -16,7 +16,7 @@ import {
   Twitter,
   Linkedin,
   Facebook,
-} from "lucide-react";
+} from "../components/NextIFIcons";
 import { useRef, useEffect } from "react";
 import { useAuthStore } from "../store/useAuthStore";
 import Button from "../components/Button";

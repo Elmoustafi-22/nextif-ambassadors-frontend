@@ -8,7 +8,7 @@ import {
   Clock,
   ChevronDown,
   MessageSquare,
-} from "lucide-react";
+} from "../components/NextIFIcons";
 import axiosInstance from "../api/axiosInstance";
 import Button from "../components/Button";
 import Input from "../components/Input";

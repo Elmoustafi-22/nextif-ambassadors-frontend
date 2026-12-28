@@ -11,7 +11,7 @@ import {
   PlayCircle,
   FileText,
   ExternalLink,
-} from "lucide-react";
+} from "../components/NextIFIcons";
 import axiosInstance from "../api/axiosInstance";
 import Button from "../components/Button";
 import { cn } from "../utils/cn";
@@ -245,21 +245,14 @@ const TaskDetailsPage = () => {
                     {new Date(task.dueDate).toLocaleDateString()}
                   </span>
                   <span
-                    className={cn(
-                      "px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider",
-                      task.verificationType === "AUTO"
-                        ? "bg-green-100 text-green-700"
-                        : task.status === "REDO"
-                        ? "bg-amber-100 text-amber-700"
-                        : "bg-blue-100 text-blue-700"
-                    )}
+                    className="text-sm font-medium text-neutral-600"
                   >
                     {task.status === "REDO"
                       ? "Redo Required"
                       : task.verificationType + " Verification"}
                   </span>
                   {task.isBonus && (
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-purple-100 text-purple-700">
+                    <span className="text-sm font-medium text-neutral-600">
                       Bonus Task
                     </span>
                   )}

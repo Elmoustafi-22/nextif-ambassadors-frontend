@@ -10,7 +10,7 @@ import {
   List,
   Filter,
   History,
-} from "lucide-react";
+} from "../components/NextIFIcons";
 import axiosInstance from "../api/axiosInstance";
 import { cn } from "../utils/cn";
 import Button from "../components/Button";
@@ -18,6 +18,7 @@ import Button from "../components/Button";
 const TasksPage = () => {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [activeTab, setActiveTab] = useState<"active" | "history">("active");
@@ -30,6 +31,7 @@ const TasksPage = () => {
         setTasks(response.data);
       } catch (error) {
         console.error("Error fetching tasks:", error);
+        setError("Could not load your tasks. Please try again.");
       } finally {
         setLoading(false);
       }
@@ -41,16 +43,19 @@ const TasksPage = () => {
 
   const filteredTasks = tasks.filter((task: any) => {
     const isPast = new Date(task.dueDate) < now;
+    const finished = ["COMPLETED", "SUBMITTED", "REJECTED"].includes(task.status);
     const matchesSearch = task.title
       .toLowerCase()
       .includes(searchQuery.toLowerCase());
 
     if (activeTab === "active") {
-      return !isPast && matchesSearch;
+      return !isPast && !finished && matchesSearch;
     } else {
-      return isPast && matchesSearch;
+      return (isPast || finished) && matchesSearch;
     }
-  });
+  }).sort((a: any, b: any) => activeTab === "active"
+    ? new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime()
+    : new Date(b.dueDate).getTime() - new Date(a.dueDate).getTime());
 
   return (
     <div className="space-y-8">
@@ -62,13 +67,14 @@ const TasksPage = () => {
           <p className="text-neutral-500 mt-1 font-heading">
             {activeTab === "active"
               ? "View and complete your currently assigned tasks."
-              : "Review your past task history and submissions."}
+              : "Review submitted, completed and past-due tasks."}
           </p>
         </div>
 
         <div className="flex items-center gap-3 bg-white p-1.5 rounded-2xl border border-neutral-100 shadow-sm">
           <button
             onClick={() => setActiveTab("active")}
+            aria-pressed={activeTab === "active"}
             className={cn(
               "px-6 py-2.5 rounded-xl text-sm font-bold font-heading transition-all flex items-center gap-2",
               activeTab === "active"
@@ -80,6 +86,7 @@ const TasksPage = () => {
           </button>
           <button
             onClick={() => setActiveTab("history")}
+            aria-pressed={activeTab === "history"}
             className={cn(
               "px-6 py-2.5 rounded-xl text-sm font-bold font-heading transition-all flex items-center gap-2",
               activeTab === "history"
@@ -100,6 +107,7 @@ const TasksPage = () => {
           />
           <input
             type="text"
+            aria-label="Search tasks by title"
             placeholder="Search by task title..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -110,6 +118,8 @@ const TasksPage = () => {
         <div className="flex items-center bg-white p-1 rounded-xl border border-neutral-100 shadow-sm">
           <button
             onClick={() => setView("grid")}
+            aria-label="Grid view"
+            aria-pressed={view === "grid"}
             className={cn(
               "p-2 rounded-lg transition-all",
               view === "grid"
@@ -121,6 +131,8 @@ const TasksPage = () => {
           </button>
           <button
             onClick={() => setView("list")}
+            aria-label="List view"
+            aria-pressed={view === "list"}
             className={cn(
               "p-2 rounded-lg transition-all",
               view === "list"
@@ -133,7 +145,11 @@ const TasksPage = () => {
         </div>
       </div>
 
-      {loading ? (
+      {error ? (
+        <div role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-800">
+          {error} <button className="underline font-semibold" onClick={() => window.location.reload()}>Retry</button>
+        </div>
+      ) : loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div
@@ -217,20 +233,20 @@ const TasksPage = () => {
                       {task.title}
                     </h3>
                     {task.isBonus && (
-                      <span className="px-2 py-1 bg-purple-100 text-purple-700 text-[8px] font-black font-heading uppercase rounded-lg tracking-widest shrink-0">
+                      <span className="text-xs font-semibold text-neutral-600 shrink-0">
                         Bonus
                       </span>
                     )}
                   </div>
 
-                  <p className="text-sm text-neutral-500 line-clamp-2 mb-6 leading-relaxed">
-                    {task.description}
+                  <p className="text-sm text-neutral-600 line-clamp-2 mb-6 leading-relaxed">
+                    {task.explanation}
                   </p>
 
                   <div className="flex flex-wrap items-center gap-4 font-heading">
                     <div className="flex items-center gap-2 text-xs font-bold text-neutral-400 bg-neutral-50 px-3 py-1.5 rounded-full">
                       <Calendar size={14} />
-                      {new Date(task.dueDate).toLocaleDateString()}
+                      Due {new Date(task.dueDate).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}
                     </div>
                     <div className="flex items-center gap-2 text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full">
                       <TrendingUp size={14} />

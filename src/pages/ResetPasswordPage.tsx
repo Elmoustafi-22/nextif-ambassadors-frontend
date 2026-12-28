@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Lock, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Lock, ArrowRight, CheckCircle2 } from "../components/NextIFIcons";
 import Input from "../components/Input";
 import Button from "../components/Button";
 import axiosInstance from "../api/axiosInstance";

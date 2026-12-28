@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Mail, Bell, ChevronRight } from "lucide-react";
+import { Mail, Bell, ChevronRight } from "../components/NextIFIcons";
 import { useNavigate } from "react-router-dom";
 import { cn } from "../utils/cn";
 import { motion } from "framer-motion";
@@ -43,6 +43,7 @@ const InboxPage = () => {
         <div className="flex border-b border-neutral-50 px-4 sm:px-8 pt-2">
           <button
             onClick={() => setTab("messages")}
+            aria-pressed={tab === "messages"}
             className={cn(
               "px-4 sm:px-8 py-3 sm:py-5 text-sm font-bold transition-all relative flex items-center gap-2",
               tab === "messages"
@@ -50,7 +51,7 @@ const InboxPage = () => {
                 : "text-neutral-400 hover:text-neutral-900"
             )}
           >
-            Direct Messages
+            Messages & reminders
             {unreadMessagesCount > 0 && (
               <span className="bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded-full">
                 {unreadMessagesCount}
@@ -65,6 +66,7 @@ const InboxPage = () => {
           </button>
           <button
             onClick={() => setTab("notifications")}
+            aria-pressed={tab === "notifications"}
             className={cn(
               "px-4 sm:px-8 py-3 sm:py-5 text-sm font-bold transition-all relative flex items-center gap-2",
               tab === "notifications"
@@ -72,7 +74,7 @@ const InboxPage = () => {
                 : "text-neutral-400 hover:text-neutral-900"
             )}
           >
-            System Alerts
+            Announcements
             {unreadNotificationsCount > 0 && (
               <span className="bg-blue-600 text-white text-[10px] px-2 py-0.5 rounded-full">
                 {unreadNotificationsCount}
@@ -115,8 +117,9 @@ const InboxPage = () => {
           ) : (
             <div className="divide-y divide-neutral-50">
               {filteredMessages.map((item: any) => (
-                <div
+                <button
                   key={item._id}
+                  type="button"
                   onClick={() => {
                     if (!item.read) markAsRead(item._id);
                     if (item.referenceId && item.type === "MESSAGE") {
@@ -124,7 +127,7 @@ const InboxPage = () => {
                     }
                   }}
                   className={cn(
-                    "p-4 sm:p-8 hover:bg-neutral-50/50 transition-all cursor-pointer group flex items-start gap-4 sm:gap-6 border-l-4 border-transparent",
+                    "w-full text-left p-4 sm:p-8 hover:bg-neutral-50/50 transition-colors cursor-pointer group flex items-start gap-4 sm:gap-6 border-l-4 border-transparent",
                     !item.read &&
                       "bg-blue-50/30 border-blue-600 shadow-[inset_1px_0_0_0_rgba(255,255,255,0.1)]"
                   )}
@@ -176,7 +179,7 @@ const InboxPage = () => {
                   <div className="text-neutral-200 group-hover:text-blue-500 transition-colors self-center">
                     <ChevronRight size={24} />
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           )}

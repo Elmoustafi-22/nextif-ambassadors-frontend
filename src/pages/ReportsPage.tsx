@@ -10,7 +10,7 @@ import {
   Zap,
   Download,
   ChevronDown,
-} from "lucide-react";
+} from "../components/NextIFIcons";
 import axiosInstance from "../api/axiosInstance";
 import { cn } from "../utils/cn";
 import Button from "../components/Button";

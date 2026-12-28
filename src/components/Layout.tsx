@@ -11,7 +11,7 @@ import {
   CheckCircle2,
   Menu,
   Calendar,
-} from "lucide-react";
+} from "./NextIFIcons";
 import { cn } from "../utils/cn";
 import { useAuthStore } from "../store/useAuthStore";
 import { useNotificationStore } from "../store/useNotificationStore";
@@ -111,7 +111,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
               className="p-0 border-0 bg-transparent cursor-pointer focus:outline-none w-full flex justify-center"
             >
               <img
-                src="/images/nextif-logo-3.png"
+                src="/nextif-mark.svg"
                 title="mini-logo"
                 alt="mini-logo"
                 className="size-12 pt-1 hidden md:block"
@@ -155,6 +155,8 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
               <Link
                 key={link.name}
                 to={link.href}
+                aria-label={link.name}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-4 px-4 py-3.5 rounded-2xl transition-all group",
                   isActive
@@ -200,6 +202,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
         <header className="h-16 md:h-20 bg-royal-blue/10 backdrop-blur-md border-b border-neutral-100 px-4 md:px-8 flex items-center justify-between sticky top-0 z-30">
           <button
             className="md:hidden text-neutral-500 p-2 -ml-2"
+            aria-label="Open navigation"
             onClick={() => setIsSidebarOpen(true)}
           >
             <Menu size={24} />
@@ -208,6 +211,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
           <div className="flex-1 flex justify-end items-center gap-3 md:gap-4">
             <div className="relative">
               <button
+                  aria-label={`Notifications${unreadCount ? `, ${unreadCount} unread` : ""}`}
                 onClick={(e) => {
                   e.stopPropagation();
                   toggleDropdown();
